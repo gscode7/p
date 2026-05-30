@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey Su 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #f472b6;
+    --deep: #9d174d;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'DM Sans', sans-serif; }
+
+  body {
+    background: linear-gradient(135deg, #ffd6e8 0%, #fce4ff 20%, #e8d5ff 40%, #d5eeff 60%, #d5ffee 80%, #ffecd5 100%);
+    background-size: 400% 400%;
+    animation: gradShift 12s ease infinite;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  @keyframes gradShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  #particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+  .orb { position: fixed; border-radius: 50%; filter: blur(70px); opacity: 0.35; pointer-events: none; animation: orbFloat ease-in-out infinite alternate; }
+  .orb1 { width:380px;height:380px;background:#f9a8d4;top:-80px;left:-80px;animation-duration:9s; }
+  .orb2 { width:300px;height:300px;background:#c4b5fd;bottom:-60px;right:-60px;animation-duration:11s; }
+  .orb3 { width:250px;height:250px;background:#7dd3fc;top:40%;left:60%;animation-duration:8s;animation-delay:-3s; }
+  @keyframes orbFloat {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(30px,20px) scale(1.08); }
+  }
+
+  .card {
+    position: relative; z-index: 10;
+    background: rgba(255,255,255,0.52);
+    backdrop-filter: blur(24px) saturate(1.8);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
+    border: 1.5px solid rgba(255,255,255,0.75);
+    border-radius: 36px;
+    padding: 56px 60px 60px;
+    max-width: 480px; width: calc(100% - 40px);
+    text-align: center;
+    box-shadow: 0 2px 0 rgba(255,255,255,0.8) inset, 0 32px 80px rgba(200,100,150,0.18), 0 8px 20px rgba(200,100,150,0.1);
+    animation: cardIn 0.9s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes cardIn {
+    from { transform: translateY(40px) scale(0.9); opacity: 0; }
+    to   { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  .heart-icon {
+    font-size: 76px; line-height: 1; display: block; margin-bottom: 24px;
+    animation: heartBeat 1.4s ease-in-out infinite;
+    filter: drop-shadow(0 6px 16px rgba(244,114,182,0.5));
+  }
+  @keyframes heartBeat {
+    0%,100% { transform: scale(1); }
+    14%     { transform: scale(1.18); }
+    28%     { transform: scale(1); }
+    42%     { transform: scale(1.1); }
+    56%     { transform: scale(1); }
+  }
+
+  .eyebrow {
+    font-weight: 300; font-size: 13px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--deep); opacity: 0.65;
+    margin-bottom: 12px; animation: fadeUp 0.7s 0.3s both;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px,6vw,44px); font-weight: 700; color: #7c1d4e;
+    line-height: 1.2; margin-bottom: 14px; animation: fadeUp 0.7s 0.45s both;
+  }
+  h1 em { font-style: italic; color: var(--pink); }
+  .sub {
+    font-size: 16px; color: #a0527a; margin-bottom: 44px;
+    animation: fadeUp 0.7s 0.6s both;
+  }
+  @keyframes fadeUp {
+    from { transform: translateY(16px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+
+  .divider {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 36px; animation: fadeUp 0.7s 0.7s both;
+  }
+  .divider::before, .divider::after {
+    content:''; flex:1; height:1px;
+    background: linear-gradient(90deg, transparent, rgba(244,114,182,0.4), transparent);
+  }
+  .divider span { font-size: 18px; }
+
+  /* Yes button — normal flow */
+  .btn-wrap {
+    display: flex; justify-content: center;
+    animation: fadeUp 0.7s 0.8s both;
+  }
+  .btn-yes {
+    background: linear-gradient(135deg, #f9a8d4 0%, #f472b6 50%, #ec4899 100%);
+    color: #fff; border: none; border-radius: 50px;
+    padding: 0 40px; height: 54px;
+    font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(236,72,153,0.4), 0 2px 0 rgba(255,255,255,0.3) inset;
+    transition: transform 0.18s, box-shadow 0.18s;
+    position: relative; overflow: hidden;
+  }
+  .btn-yes::before {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.25), transparent);
+    border-radius:inherit;
+  }
+  .btn-yes:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 14px 32px rgba(236,72,153,0.45), 0 2px 0 rgba(255,255,255,0.3) inset; }
+  .btn-yes:active { transform: scale(0.97); }
+
+  /* No button — always fixed, positioned by JS on DOMContentLoaded */
+  #noBtn {
+    position: fixed;
+    z-index: 9999;
+    background: rgba(255,255,255,0.9);
+    color: #9d3a6e;
+    border: 1.5px solid rgba(244,114,182,0.7);
+    border-radius: 50px;
+    padding: 0 28px;
+    height: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(200,100,150,0.2);
+    /* start hidden until JS places it */
+    visibility: hidden;
+  }
+  #noBtn:hover { background: rgba(253,220,240,0.95); }
+
+  /* Success */
+  #success { display: none; flex-direction: column; align-items: center; gap: 10px; animation: popIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both; }
+  @keyframes popIn { from { transform: scale(0.4) rotate(-6deg); opacity:0; } to { transform: scale(1) rotate(0); opacity:1; } }
+  .success-emoji { font-size: 88px; animation: heartBeat 1.4s ease-in-out infinite; }
+  .success-title { font-family: 'Playfair Display', serif; font-size: 36px; color: #7c1d4e; font-weight: 700; }
+  .success-sub { font-size: 15px; color: #a0527a; }
+
+  .confetti { position: fixed; pointer-events: none; z-index: 99999; animation: confettiFall linear forwards; }
+  @keyframes confettiFall {
+    0%   { opacity:1; transform: translateY(-20px) rotate(0deg); }
+    100% { opacity:0; transform: translateY(105vh) rotate(800deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<canvas id="particles"></canvas>
+
+<div class="card">
+  <div id="question">
+    <span class="heart-icon">💖</span>
+    <p class="eyebrow">a little message for you</p>
+    <h1>Hey Su, I <em>love</em> you —<br>do you love me?</h1>
+    <p class="sub">Choose wisely 🌸 (only one answer is correct)</p>
+    <div class="divider"><span>✨</span></div>
+    <div class="btn-wrap">
+      <button class="btn-yes" onclick="sayYes()">Yes, I do!! 💕</button>
+    </div>
+  </div>
+  <div id="success">
+    <div class="success-emoji">🥰</div>
+    <div class="success-title">Yayyyy!!! 🎉</div>
+    <div class="success-sub">I knew it — we're absolutely perfect together 💞</div>
+  </div>
+</div>
+
+<!-- No button is outside the card, always fixed -->
+<button id="noBtn" onmouseenter="runAway()" ontouchstart="runAway()">No 🙅</button>
+
+<script>
+/* ── Particles ── */
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+const emojis = ['💕','💖','💗','💓','💞','🌸','✨','💝','🌷','💘','🦋','🌺'];
+const pts = Array.from({length:22}, () => ({
+  x: Math.random() * window.innerWidth,
+  y: Math.random() * window.innerHeight,
+  size: 14 + Math.random() * 16,
+  speed: 0.4 + Math.random() * 0.7,
+  drift: (Math.random() - 0.5) * 0.4,
+  emoji: emojis[Math.floor(Math.random() * emojis.length)],
+  alpha: 0.5 + Math.random() * 0.5
+}));
+
+function tick() {
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p => {
+    p.y -= p.speed; p.x += p.drift;
+    if (p.y < -40) { p.y = H + 20; p.x = Math.random() * W; }
+    ctx.globalAlpha = p.alpha;
+    ctx.font = p.size + 'px serif';
+    ctx.fillText(p.emoji, p.x, p.y);
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(tick);
+}
+tick();
+
+/* ── No button ── */
+const noBtn = document.getElementById('noBtn');
+
+// Place it next to the Yes button on load
+function initNoBtn() {
+  const yesBtn = document.querySelector('.btn-yes');
+  const yr = yesBtn.getBoundingClientRect();
+  // Position it to the right of Yes button
+  const left = yr.right + 16;
+  const top  = yr.top + (yr.height - 50) / 2;
+  noBtn.style.left = left + 'px';
+  noBtn.style.top  = top  + 'px';
+  noBtn.style.visibility = 'visible';
+}
+
+// Try immediately, then retry until Yes button is in place
+function tryInit() {
+  const yr = document.querySelector('.btn-yes').getBoundingClientRect();
+  if (yr.width > 0) { initNoBtn(); }
+  else { requestAnimationFrame(tryInit); }
+}
+tryInit();
+
+function runAway() {
+  const bw = noBtn.offsetWidth;
+  const bh = noBtn.offsetHeight;
+  const margin = 20;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  let nx, ny, tries = 0;
+  do {
+    nx = margin + Math.random() * (vw - bw - margin * 2);
+    ny = margin + Math.random() * (vh - bh - margin * 2);
+    tries++;
+  } while (tries < 30 && overlapsYes(nx, ny, bw, bh));
+  noBtn.style.left = nx + 'px';
+  noBtn.style.top  = ny + 'px';
+}
+
+function overlapsYes(x, y, w, h) {
+  const yr = document.querySelector('.btn-yes').getBoundingClientRect();
+  return !(x+w < yr.left-16 || x > yr.right+16 || y+h < yr.top-16 || y > yr.bottom+16);
+}
+
+/* ── Yes ── */
+function sayYes() {
+  document.getElementById('question').style.display = 'none';
+  noBtn.style.display = 'none';
+  const s = document.getElementById('success');
+  s.style.display = 'flex';
+  burst();
+}
+
+function burst() {
+  const colors = ['#f472b6','#c084fc','#fbbf24','#34d399','#60a5fa','#fb7185','#a3e635'];
+  for (let i = 0; i < 100; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'confetti';
+      const size = 6 + Math.random() * 8;
+      el.style.cssText = `left:${Math.random()*100}vw;top:-12px;width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>0.5?'50%':'2px'};animation-duration:${1.6+Math.random()*2}s;animation-delay:${Math.random()*0.9}s;`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4500);
+    }, i * 20);
+  }
+}
+</script>
+</body>
+</html>
